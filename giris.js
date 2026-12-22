@@ -1,5 +1,6 @@
 // Kilit ekranı: şifreden anahtar türetir, oyun.bin'i açar ve oyunu başlatır. Şifre ya da anahtar hiçbir yere gönderilmez.
 (async () => {
+  navigator.serviceWorker?.register('sw.js').catch(() => {});
   const TUZ = '927ce03e953be517a6267ae5281a52ad', TUR = +'3000000', AD = 'bogazin-anahtari', $ = q => document.querySelector(q), yaz = t => { $('#kY').textContent = t; };
   const on = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16))), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   const sakla = v => { try { v ? localStorage.setItem(AD, v) : localStorage.removeItem(AD); } catch { /* gizli sekme */ } }, oku = () => { try { return localStorage.getItem(AD); } catch { return null; } };
